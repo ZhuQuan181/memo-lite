@@ -1,0 +1,9 @@
+{
+  "name": "memo-lite-miniprogram-tools",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Official WeChat miniprogram-ci for validating the miniprogram build without DevTools",
+  "dependencies": {
+    "miniprogram-ci": "^2.1.31"
+  }
+}

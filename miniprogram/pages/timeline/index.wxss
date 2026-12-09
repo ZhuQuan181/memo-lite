@@ -1,0 +1,335 @@
+/**
+ * Archive-dossier concept: a single ink spine carries the timeline.
+ * Everything else stays quiet so the spine is the one memorable element.
+ */
+.shell {
+  min-height: 100vh;
+  /* Leave room for the floating button plus the home indicator. */
+  padding: 0 0 calc(120rpx + env(safe-area-inset-bottom));
+}
+
+.topbar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 28rpx 40rpx 20rpx;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  row-gap: 12rpx;
+  gap: 20rpx;
+}
+
+.brand-user {
+  font-size: 24rpx;
+  color: var(--accent);
+  max-width: 200rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+}
+
+.brand-mark {
+  font-size: 44rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+}
+
+.brand-sub {
+  margin-left: 14rpx;
+  font-size: 22rpx;
+  color: var(--muted);
+}
+
+.ghost-btn {
+  font-size: 26rpx;
+  color: var(--muted);
+  padding: 8rpx 4rpx;
+}
+
+.searchbar {
+  display: flex;
+  align-items: center;
+  margin: 0 40rpx 16rpx;
+  padding: 0 24rpx;
+  border-bottom: 2rpx solid var(--spine);
+}
+
+.search-input {
+  flex: 1;
+  height: 76rpx;
+  font-size: 28rpx;
+}
+
+.search-clear {
+  font-size: 24rpx;
+  color: var(--accent);
+  padding-left: 20rpx;
+}
+
+.tagrail {
+  white-space: nowrap;
+  padding: 4rpx 40rpx 20rpx;
+}
+
+.tagchip {
+  display: inline-block;
+  margin-right: 14rpx;
+  padding: 8rpx 22rpx;
+  font-size: 24rpx;
+  color: var(--muted);
+  border: 2rpx solid var(--spine);
+  border-radius: 4rpx;
+}
+
+.tagchip.on {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--chip-on-bg);
+}
+
+/* The spine: the only structurally loud element on the screen. */
+.timeline {
+  padding: 8rpx 40rpx 0;
+}
+
+.day {
+  margin-bottom: 36rpx;
+}
+
+.day-head {
+  display: flex;
+  align-items: baseline;
+  gap: 16rpx;
+  padding: 0 0 14rpx 34rpx;
+}
+
+.day-label {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.day-count {
+  font-size: 22rpx;
+  color: var(--faint);
+}
+
+.spine {
+  position: relative;
+  padding-left: 34rpx;
+  border-left: 2rpx solid var(--spine);
+  margin-left: 8rpx;
+}
+
+.entry {
+  position: relative;
+  padding: 0 0 28rpx;
+}
+
+.entry-dot {
+  position: absolute;
+  left: -41rpx;
+  top: 14rpx;
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.entry-text {
+  display: block;
+  font-size: 30rpx;
+  line-height: 1.65;
+  word-break: break-word;
+}
+
+/* The control that opens a collapsed long memo. Styled as a quiet link so it
+   reads as an affordance, not as part of the note. */
+.entry-expand {
+  display: inline-block;
+  margin-top: 8rpx;
+  font-size: 26rpx;
+  color: var(--accent);
+}
+
+.entry-card {
+  min-width: 0;
+}
+
+.entry-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-top: 12rpx;
+}
+
+.entry-clock {
+  font-size: 22rpx;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.entry-edited {
+  font-size: 20rpx;
+  color: var(--faint);
+}
+
+.entry-tags {
+  display: flex;
+  gap: 10rpx;
+  flex-wrap: wrap;
+}
+
+.entry-tag {
+  font-size: 22rpx;
+  color: var(--accent);
+  /* Tappable: a touch target with a pressed state, so a tag reads as a link to
+     every other note that wears it rather than as inert text. */
+  padding: 4rpx 4rpx;
+}
+
+.entry-tag:active {
+  opacity: 0.6;
+}
+
+.entry-del {
+  /* Only one action may push itself right. Three `auto` margins sharing one
+     flex row each claim space and scatter the controls. */
+  margin-left: auto;
+  font-size: 22rpx;
+  color: var(--faint);
+  padding: 4rpx 0 4rpx 16rpx;
+}
+
+.entry-edit {
+  font-size: 22rpx;
+  color: var(--muted);
+  padding: 4rpx 0 4rpx 16rpx;
+}
+
+.entry-copy {
+  font-size: 22rpx;
+  color: var(--muted);
+  padding: 4rpx 0 4rpx 16rpx;
+}
+
+.entry-pin {
+  font-size: 26rpx;
+  margin-right: 8rpx;
+}
+
+.entry-pin-toggle {
+  font-size: 22rpx;
+  color: var(--muted);
+  padding: 4rpx 0 4rpx 16rpx;
+}
+
+.state {
+  padding: 120rpx 60rpx;
+  text-align: center;
+}
+
+.state-title {
+  display: block;
+  font-size: 30rpx;
+  color: var(--text);
+  padding-bottom: 12rpx;
+}
+
+.state-body {
+  display: block;
+  font-size: 26rpx;
+  color: var(--muted);
+}
+
+.state-action {
+  display: inline-block;
+  margin-top: 28rpx;
+  padding: 12rpx 36rpx;
+  font-size: 26rpx;
+  color: var(--accent);
+  border: 2rpx solid var(--accent);
+  border-radius: 4rpx;
+}
+
+.pager {
+  padding: 8rpx 0 24rpx 34rpx;
+  font-size: 22rpx;
+  color: var(--faint);
+  text-align: center;
+}
+
+/* A failed page keeps the list on screen, so this sits where the pager was
+   rather than taking over the view. */
+.pager-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+}
+
+.pager-text {
+  color: var(--pager-error);
+}
+
+.pager-retry {
+  padding: 4rpx 20rpx;
+  border: 2rpx solid var(--accent);
+  border-radius: 4rpx;
+  color: var(--accent);
+}
+
+.fab {
+  position: fixed;
+  right: 44rpx;
+  /* On a home-indicator phone a flat 56rpx puts the button under the bar. */
+  bottom: calc(56rpx + env(safe-area-inset-bottom));
+  width: 104rpx;
+  height: 104rpx;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 52rpx;
+  line-height: 100rpx;
+  text-align: center;
+  box-shadow: 0 6rpx 20rpx var(--shadow);
+}
+
+/* A failure that left the list untouched. Sits above the rows rather than
+   replacing them, so the memo the user was reading stays readable. */
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin: 0 32rpx 20rpx;
+  padding: 18rpx 24rpx;
+  border: 2rpx solid var(--notice-border);
+  border-radius: 6rpx;
+  background: var(--notice-bg);
+}
+
+.notice-text {
+  flex: 1;
+  font-size: 26rpx;
+  color: var(--notice-text);
+}
+
+.notice-dismiss {
+  padding: 4rpx 18rpx;
+  border: 2rpx solid var(--notice-text);
+  border-radius: 4rpx;
+  font-size: 24rpx;
+  color: var(--notice-text);
+}

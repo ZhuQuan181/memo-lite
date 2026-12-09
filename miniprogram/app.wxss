@@ -1,0 +1,82 @@
+/**
+ * Colour tokens for the whole app, split into a light set (the default) and a
+ * dark set. Every page draws its colours from these variables so a single theme
+ * switch — `:root[data-theme="dark"]` — retints every screen. WXSS supports CSS
+ * custom properties, and `:root` aliases the page root, so the light values live
+ * there and the dark overrides re-declare them under the attribute selector. Each
+ * page root carries `data-theme`, bound from the app's stored preference.
+ *
+ * The palette is deliberately small: one accent, one danger, one warning, and a
+ * handful of neutrals. A page never hardcodes a hex; it picks the token that
+ * describes the role (accent, muted text, spine, tinted chip).
+ */
+:root {
+  /* Light scheme (default). */
+  --bg: #FCFBF7;
+  --text: #1C1B19;
+  --muted: #6E6B63;
+  --faint: #A19D92;
+  --spine: #DDD9CE;
+  --border: #E3DED2;
+  --accent: #2F6F5E;
+  --accent-ink: #FCFBF7;
+  --danger: #B3403A;
+  --warn: #B4632C;
+  --chip: #EAF1EE;
+  --chip-border: #CBDAD2;
+  --chip-on-bg: #F1F5F2;
+  --panel: #FCFBF7;
+  --body: #33312B;
+  --notice-bg: #F7EDE6;
+  --notice-border: #C98B6B;
+  --notice-text: #8A4A2B;
+  --pager-error: #B4552F;
+  --shadow: rgba(28, 27, 25, 0.18);
+}
+
+:root[data-theme="dark"] {
+  --bg: #17181A;
+  --text: #E8E8E6;
+  --muted: #9A9A95;
+  --faint: #7C7C77;
+  --spine: #34363A;
+  --border: #3A3C40;
+  --accent: #5AA892;
+  --accent-ink: #10221D;
+  --danger: #D1665F;
+  --warn: #E0A25E;
+  --chip: #26302C;
+  --chip-border: #35453F;
+  --chip-on-bg: #223029;
+  --panel: #202124;
+  --body: #D8D8D5;
+  --notice-bg: #2A231E;
+  --notice-border: #7A5A44;
+  --notice-text: #D6A98C;
+  --pager-error: #D98C63;
+  --shadow: rgba(0, 0, 0, 0.4);
+}
+
+/**
+ * Global styles shared by every page.
+ *
+ * WeChat merges app.wxss under each page's own wxss, so this holds only the
+ * tokens the pages genuinely share. Anything a single page owns stays there.
+ */
+page {
+  background: var(--bg);
+  color: var(--text);
+  /* Text should not resize under the user's font setting into a broken grid. */
+  font-size: 28rpx;
+  font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+  /* iOS safe areas: keep the floating action button above the home indicator. */
+  --safe-bottom: env(safe-area-inset-bottom);
+  -webkit-font-smoothing: antialiased;
+}
+
+view,
+text,
+input,
+textarea {
+  box-sizing: border-box;
+}

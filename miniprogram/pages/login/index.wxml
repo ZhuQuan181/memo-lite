@@ -1,0 +1,49 @@
+<view class="gate" data-theme="{{theme}}">
+  <text class="gate-mark">备忘</text>
+  <text class="gate-sub">一个只放你自己念头的时间线</text>
+
+  <view class="field">
+    <text class="field-label">服务器地址</text>
+    <input
+      class="field-input"
+      placeholder="http://192.168.1.10:8100"
+      value="{{baseUrl}}"
+      bindinput="onBaseUrlInput"
+    />
+  </view>
+
+  <view class="field">
+    <text class="field-label">用户名</text>
+    <input
+      class="field-input"
+      placeholder="用户名"
+      value="{{username}}"
+      bindinput="onUsernameInput"
+    />
+  </view>
+
+  <view class="field">
+    <text class="field-label">密码</text>
+    <input
+      class="field-input"
+      placeholder="至少 6 位"
+      password
+      value="{{password}}"
+      bindinput="onPasswordInput"
+      bindconfirm="onTapSubmit"
+    />
+  </view>
+
+  <view wx:if="{{error}}" class="gate-error">{{error}}</view>
+
+  <view class="gate-primary {{busy ? 'off' : ''}}" bindtap="onTapSubmit">
+    {{mode === 'login' ? '登录' : '注册并登录'}}
+  </view>
+
+  <view class="gate-links">
+    <text class="gate-link" bindtap="onTapToggle">
+      {{mode === 'login' ? '没有账号?注册' : '已有账号?返回登录'}}
+    </text>
+    <text class="gate-link" bindtap="onTapPing">测试连接</text>
+  </view>
+</view>

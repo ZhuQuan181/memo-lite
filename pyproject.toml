@@ -1,0 +1,27 @@
+[project]
+name = "memo-lite"
+version = "0.1.0"
+description = "A minimal self-hosted memo/timeline app inspired by memos"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "pydantic>=2.9",
+    "pillow>=13.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3", "httpx>=0.27"]
+
+[project.scripts]
+memo-lite = "memo_lite.main:run"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["memo_lite"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

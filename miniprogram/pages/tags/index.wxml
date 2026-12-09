@@ -1,0 +1,29 @@
+<view class="tagman" data-theme="{{theme}}">
+  <view class="tagman-top">
+    <view class="tagman-back" bindtap="onBack">‹ 返回</view>
+    <text class="tagman-title">标签管理</text>
+  </view>
+
+  <view wx:if="{{loading}}" class="tagman-state">正在读取…</view>
+  <view wx:elif="{{error}}" class="tagman-state">
+    <text class="tagman-error">{{error}}</text>
+    <view class="tagman-action" bindtap="onRetryLoad">重试</view>
+  </view>
+  <view wx:elif="{{!tags.length}}" class="tagman-state">还没有标签</view>
+  <view wx:else class="tagman-list">
+    <view
+      wx:for="{{tags}}"
+      wx:key="name"
+      class="tagman-row"
+      data-tag="{{item.name}}"
+      bindtap="onRename"
+      bindlongpress="onRename"
+    >
+      <text class="tagman-name">#{{item.name}}</text>
+      <text class="tagman-count">{{item.count}} 条</text>
+      <text class="tagman-rename">重命名</text>
+    </view>
+  </view>
+
+  <view wx:if="{{tags.length}}" class="tagman-hint">点一行即可改名；输入一个已有标签名即合并</view>
+</view>

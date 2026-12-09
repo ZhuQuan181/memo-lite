@@ -1,0 +1,18 @@
+{
+  "pages": [
+    "pages/timeline/index",
+    "pages/login/index",
+    "pages/editor/index",
+    "pages/detail/index",
+    "pages/tags/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#FCFBF7",
+    "navigationBarTitleText": "备忘",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FCFBF7"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

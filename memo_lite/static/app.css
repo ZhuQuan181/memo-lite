@@ -1,0 +1,282 @@
+:root {
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --border: #e3e3e0;
+  --text: #1a1a18;
+  --muted: #6b6b66;
+  --accent: #2f6f5e;
+  --danger: #b3403a;
+  /* Tinted surfaces that read as "a chip / a card" against --surface. Kept as
+     variables so the dark scheme can retint them instead of shipping a second
+     set of near-duplicate rules. */
+  --chip: #eaf1ee;
+  --panel: #FCFBF7;
+  /* Amber for the over-cap character count: dark enough on white to read,
+     light enough on the dark surface to read there too. */
+  --warn: #B4632C;
+  --radius: 10px;
+}
+
+/* Dark scheme. Two ways to reach it: an explicit data-theme="dark" (the
+   header toggle, remembered per browser) or, with no override, the OS setting
+   via prefers-color-scheme. The two blocks carry the same values on purpose —
+   a shared selector cannot combine an attribute and a media query, and a
+   single source would mean duplicating the palette in JS. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17181a;
+    --surface: #202124;
+    --border: #34363a;
+    --text: #e8e8e6;
+    --muted: #9a9a95;
+    --accent: #5aa892;
+    --danger: #d1665f;
+    --chip: #26302c;
+    --panel: #26272a;
+    --warn: #e0a25e;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #17181a;
+  --surface: #202124;
+  --border: #34363a;
+  --text: #e8e8e6;
+  --muted: #9a9a95;
+  --accent: #5aa892;
+  --danger: #d1665f;
+  --chip: #26302c;
+  --panel: #26272a;
+    --warn: #e0a25e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.6 -apple-system, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+button, input, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+.wrap { max-width: 720px; margin: 0 auto; padding: 24px 16px 96px; }
+
+header.bar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 14px 16px; background: var(--surface);
+  border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10;
+}
+header.bar h1 { margin: 0; font-size: 17px; font-weight: 600; }
+header.bar .who { color: var(--muted); font-size: 13px; }
+
+.auth { max-width: 340px; margin: 12vh auto; background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+.auth h1 { margin: 0 0 4px; font-size: 20px; }
+.auth p.hint { margin: 0 0 20px; color: var(--muted); font-size: 13px; }
+
+input, textarea {
+  width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+  border-radius: 8px; background: var(--surface); outline: none;
+}
+input:focus, textarea:focus { border-color: var(--accent); }
+textarea { resize: vertical; min-height: 92px; }
+
+.field { margin-bottom: 12px; }
+
+/* The search input with a clear button tucked inside its right edge. The
+   wrapper is the positioning context; the button floats over the field so it
+   does not shift the input as it appears and disappears. */
+.search-field { position: relative; display: flex; flex: 1; min-width: 0; }
+.search-field .grow { padding-right: 52px; }
+.search-clear {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  border: none; background: transparent; color: var(--muted); cursor: pointer;
+  font-size: 13px; padding: 4px 8px; border-radius: 6px;
+}
+.search-clear:hover { color: var(--text); background: var(--chip); }
+.search-clear[hidden] { display: none; }
+
+.btn {
+  padding: 9px 16px; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--surface); cursor: pointer;
+}
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.ghost { border-color: transparent; background: transparent; color: var(--muted); padding: 6px 8px; }
+.btn.ghost:hover { color: var(--danger); }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn.sm { padding: 4px 10px; font-size: 13px; }
+.btn.danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+.confirm-q { color: var(--muted); font-size: 13px; }
+
+.row { display: flex; gap: 8px; align-items: center; }
+.row.tight { gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.grow { flex: 1; min-width: 0; }
+.switch { justify-content: space-between; margin-bottom: 12px; }
+.err { color: var(--danger); font-size: 13px; min-height: 18px; margin: 6px 0; }
+
+/* An error that has a way out of it: the message and the retry on one line. */
+.err.with-action { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* The same shape as .err.with-action, but for news rather than a problem: an
+   import that succeeded is not something to paint in red. */
+.note { color: var(--muted); font-size: 13px; margin: 6px 0; }
+.note.with-action { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* The backup picker is driven by the 导入 button; showing the raw control next
+   to it would be two ways to do one thing. Hidden by class rather than inline
+   style so the markup stays the only place the element is described. */
+.file-pick { display: none; }
+
+.composer { background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 14px; margin-bottom: 20px; }
+
+.tagline { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.tag {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: pan-y;
+  font-size: 12px; padding: 3px 9px; border-radius: 999px;
+  background: var(--chip); color: var(--accent); cursor: pointer;
+  border: 1px solid transparent;
+}
+.tag.active { border-color: var(--accent); background: var(--surface); }
+
+/* The composer's quick-tag strip: one tap files a note under a tag it already
+   uses, at the caret. Sits above the box, wraps, and only shows when there are
+   tags to offer. */
+.quick-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  margin-bottom: 10px; }
+.quick-tags[hidden] { display: none; }
+.quick-tags-label { font-size: 12px; color: var(--muted); margin-right: 2px; }
+.quick-tag {
+  font-size: 12px; padding: 3px 9px; border-radius: 999px;
+  background: var(--chip); color: var(--accent); cursor: pointer;
+  border: 1px solid transparent;
+}
+.quick-tag:hover { border-color: var(--accent); background: var(--surface); }
+
+/* The composer's live tag preview: the "#tag"s the note currently carries, so
+   the labels it will be filed under are visible while typing. Only shows when
+   there is at least one tag, so an untaged note adds no empty row. */
+.composer-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  margin-top: 8px; }
+.composer-tags[hidden] { display: none; }
+.composer-tags-label { font-size: 12px; color: var(--muted); margin-right: 2px; }
+.composer-tag {
+  font-size: 12px; padding: 2px 8px; border-radius: 999px;
+  background: var(--chip); color: var(--accent);
+}
+
+/* The manual tag input and its chips: tags typed by hand, filed with the memo
+   even when the body never mentions them. Styled to sit quietly under the
+   auto-extracted preview so the two tag sources read as one system. */
+.composer-taginput {
+  width: 100%; box-sizing: border-box; margin-top: 8px;
+  font-size: 13px; padding: 6px 10px; border-radius: var(--radius);
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+}
+.composer-taginput:focus { outline: none; border-color: var(--accent); }
+.composer-manual-tags { display: flex; flex-wrap: wrap; align-items: center;
+  gap: 6px; margin-top: 6px; }
+.composer-manual-tags[hidden] { display: none; }
+.composer-tag-manual {
+  font-size: 12px; padding: 2px 8px; border-radius: 999px; cursor: pointer;
+  background: var(--chip); color: var(--accent);
+}
+.composer-tag-manual:hover { background: var(--border); }
+
+.memo { background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 14px; margin-bottom: 10px; }
+.memo .body { white-space: pre-wrap; word-break: break-word; }
+.memo .body .expand-toggle { display: inline-block; margin-top: 6px; }
+.memo .body a.memo-link { color: var(--accent, #2F6F5E); text-decoration: underline;
+  word-break: break-all; }
+
+/* Rendered Markdown inside a memo body (the web mirror of the mini program's
+   subset). The body itself keeps pre-wrap for plain notes; the rendered tree
+   resets it so block layout is not doubled up. */
+.memo .body .memo-md { white-space: normal; }
+.memo-md .md-h { margin: 10px 0 6px; line-height: 1.4; }
+.memo-md h1.md-h { font-size: 20px; }
+.memo-md h2.md-h { font-size: 18px; }
+.memo-md h3.md-h { font-size: 16px; }
+.memo-md h4.md-h, .memo-md h5.md-h, .memo-md h6.md-h { font-size: 15px; }
+.memo-md .md-p { margin: 6px 0; line-height: 1.7; }
+.memo-md .md-quote { margin: 8px 0; padding: 4px 12px; border-left: 3px solid var(--border);
+  color: var(--muted); }
+.memo-md .md-ul, .memo-md .md-ol { margin: 6px 0; padding-left: 22px; }
+.memo-md li { line-height: 1.7; }
+.memo-md .md-pre { margin: 8px 0; padding: 10px 12px; background: var(--panel);
+  border: 1px solid var(--border); border-radius: var(--radius); overflow-x: auto; }
+.memo-md .md-pre code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px; white-space: pre-wrap; word-break: break-all; }
+.memo-md .md-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: .92em; background: var(--panel); border: 1px solid var(--border);
+  border-radius: 4px; padding: 1px 5px; }
+.memo-md .md-hr { border: none; border-top: 1px solid var(--border); margin: 12px 0; }
+.memo-md strong { font-weight: 600; }
+.memo-md a.memo-link { color: var(--accent, #2F6F5E); text-decoration: underline;
+  word-break: break-all; }
+.memo-md img.memo-img { display: block; max-width: 100%; height: auto; margin: 8px 0;
+  border-radius: var(--radius); border: 1px solid var(--border); }
+.memo footer { display: flex; align-items: center; justify-content: space-between;
+  margin-top: 10px; color: var(--muted); font-size: 12px; }
+.memo .tags { display: flex; gap: 5px; flex-wrap: wrap; }
+.memo .tag { cursor: pointer; }
+.memo .tag:hover { border-color: var(--accent); background: var(--surface); }
+.memo .pin-mark { margin-right: 6px; }
+.edited-mark { color: var(--muted); font-size: 12px; }
+.memo.pinned { border-color: var(--accent, #2F6F5E); }
+
+.empty { text-align: center; color: var(--muted); padding: 48px 0; }
+.spin { color: var(--muted); text-align: center; padding: 24px; }
+.more { display: flex; justify-content: center; padding: 8px 0 4px; }
+
+.fab {
+  position: fixed; right: 20px; bottom: 20px; width: 52px; height: 52px;
+  border-radius: 50%; border: none; background: var(--accent); color: #fff;
+  font-size: 26px; line-height: 1; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+}
+
+/* A single floating confirmation ("已复制"). Fixed and out of flow so it never
+   reflows the list; hidden by default and shown briefly by flashToast(). */
+.toast {
+  position: fixed; left: 50%; bottom: 88px; transform: translateX(-50%);
+  background: rgba(0, 0, 0, .82); color: #fff; font-size: 13px;
+  padding: 8px 16px; border-radius: 999px; z-index: 60; pointer-events: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .2);
+}
+.toast[hidden] { display: none; }
+
+@media (max-width: 600px) {
+  .wrap { padding: 16px 12px 88px; }
+  header.bar { padding: 12px; }
+}
+
+/* Revision history panel, drawn inside the memo it rewinds. */
+.history { border-top: 1px dashed var(--border); margin-top: 12px; padding-top: 10px;
+  display: flex; flex-direction: column; gap: 8px; }
+.history-head { display: flex; align-items: center; justify-content: space-between; }
+.history-title { font-size: 12px; color: var(--muted); }
+.history-empty { color: var(--muted); font-size: 12px; padding: 6px 0; }
+.history-row { border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 10px; background: var(--panel); }
+.history-time { font-size: 11px; color: var(--muted);
+  font-variant-numeric: tabular-nums; }
+.history-body { white-space: pre-wrap; word-break: break-word; margin-top: 4px;
+  font-size: 14px; }
+.history-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px; }
+.history-tag { font-size: 11px; color: var(--accent, #2F6F5E); }
+
+/* The composer's live character count. Muted while there is room, amber past
+   the server cap so an over-long memo is visible before it is refused. */
+.composer-count { font-size: 12px; color: var(--muted);
+  font-variant-numeric: tabular-nums; margin-right: 10px; }
+.composer-count.over { color: var(--warn); }

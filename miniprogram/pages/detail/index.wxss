@@ -1,0 +1,188 @@
+.detail {
+  padding: 40rpx;
+}
+
+.detail-state {
+  padding: 120rpx 0;
+  text-align: center;
+  font-size: 26rpx;
+  color: var(--muted);
+}
+
+.detail-error {
+  display: block;
+  color: var(--danger);
+}
+
+.detail-action {
+  display: inline-block;
+  margin-top: 28rpx;
+  padding: 12rpx 36rpx;
+  font-size: 26rpx;
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-radius: 4rpx;
+}
+
+/* The meta line sits above the body: when it was written and whether it has
+   been changed since. Small and quiet, so the note stays the subject. */
+.detail-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  font-size: 22rpx;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.detail-pin {
+  color: var(--accent);
+}
+
+.detail-edited {
+  color: var(--warn);
+}
+
+.detail-text {
+  display: block;
+  margin-top: 28rpx;
+  font-size: 32rpx;
+  line-height: 1.7;
+  color: var(--body);
+  word-break: break-all;
+  white-space: pre-wrap;
+}
+
+/* The rendered view hands the body to <rich-text>, which owns its own
+   typography; this wrapper only sets the reading column. */
+.detail-md {
+  margin-top: 28rpx;
+  font-size: 32rpx;
+  color: var(--body);
+  word-break: break-all;
+}
+
+/* The raw/rendered switch sits between the body and the action row: small and
+   quiet, so it never competes with 复制/编辑/置顶/删除. */
+.detail-render-toggle {
+  display: inline-block;
+  margin-top: 24rpx;
+  padding: 8rpx 24rpx;
+  font-size: 24rpx;
+  color: var(--accent);
+  border: 2rpx solid var(--chip-border);
+  border-radius: 4rpx;
+}
+
+.detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 32rpx;
+}
+
+.detail-tag {
+  font-size: 24rpx;
+  color: var(--accent);
+  border: 2rpx solid var(--chip-border);
+  border-radius: 4rpx;
+  padding: 4rpx 16rpx;
+}
+
+/* Attachments sit between the tags and the memo actions: they are part of the
+   note, and opening one is a reading action rather than a memo command. */
+.detail-attachments {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  margin-top: 32rpx;
+}
+
+.detail-attachment {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 18rpx 24rpx;
+  border: 2rpx solid var(--border);
+  border-radius: 8rpx;
+  background: var(--surface);
+}
+
+.detail-attachment-audio {
+  border-color: var(--accent);
+}
+
+.detail-attachment-mark {
+  font-size: 30rpx;
+}
+
+.detail-attachment-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 28rpx;
+  color: var(--text);
+  word-break: break-all;
+}
+
+.detail-attachment-action {
+  font-size: 24rpx;
+  color: var(--accent);
+}
+
+/* The player appears only while a clip is loaded, directly under the
+   attachment rows, so playback state and the clip it belongs to stay together. */
+.detail-audio {
+  margin-top: 16rpx;
+  padding: 16rpx 24rpx;
+  border: 2rpx solid var(--accent);
+  border-radius: 8rpx;
+  background: var(--surface);
+}
+
+.detail-audio-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.detail-audio-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 26rpx;
+  color: var(--text);
+  word-break: break-all;
+}
+
+.detail-audio-time {
+  font-size: 24rpx;
+  color: var(--muted);
+}
+
+.detail-audio-slider {
+  margin: 8rpx 0 0;
+}
+
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+  margin-top: 48rpx;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+}
+
+.detail-btn {
+  padding: 14rpx 40rpx;
+  font-size: 28rpx;
+  color: var(--accent);
+  border: 2rpx solid var(--accent);
+  border-radius: 6rpx;
+}
+
+/* Deleting is the one action that cannot be undone, so it is the only one
+   that does not wear the accent colour. */
+.detail-btn-danger {
+  color: var(--danger);
+  border-color: var(--danger);
+}

@@ -1,0 +1,59 @@
+<view class="detail" data-theme="{{theme}}">
+  <view wx:if="{{loading}}" class="detail-state">加载中…</view>
+  <view wx:elif="{{error}}" class="detail-state">
+    <text class="detail-error">{{error}}</text>
+    <view class="detail-action" bindtap="onRetryLoad">重试</view>
+  </view>
+  <view wx:else>
+    <view class="detail-meta">
+      <text wx:if="{{pinned}}" class="detail-pin">📌 已置顶</text>
+      <text>{{createdText}}</text>
+      <text wx:if="{{edited}}" class="detail-edited">已编辑 · {{updatedText}}</text>
+    </view>
+    <view wx:if="{{rendered}}" class="detail-md">
+      <rich-text nodes="{{nodes}}"></rich-text>
+    </view>
+    <text wx:else class="detail-text" user-select>{{content}}</text>
+    <view class="detail-render-toggle" bindtap="onToggleRender">{{rendered ? '查看原文' : '渲染排版'}}</view>
+    <view wx:if="{{tags.length}}" class="detail-tags">
+      <text wx:for="{{tags}}" wx:key="*this" class="detail-tag">#{{item}}</text>
+    </view>
+    <view wx:if="{{attachments.length}}" class="detail-attachments">
+      <view
+        wx:for="{{attachments}}"
+        wx:key="url"
+        class="detail-attachment {{item.kind === 'audio' ? 'detail-attachment-audio' : ''}}"
+        data-url="{{item.url}}"
+        data-kind="{{item.kind}}"
+        data-name="{{item.name}}"
+        bindtap="onTapAttachment"
+      >
+        <text class="detail-attachment-mark">{{item.kind === 'audio' ? '🎵' : '📎'}}</text>
+        <text class="detail-attachment-name">{{item.name}}</text>
+        <text class="detail-attachment-action">{{item.kind === 'audio' ? (item.url === audioUrl ? (audioPlaying ? '暂停' : '继续') : '播放') : '打开'}}</text>
+      </view>
+    </view>
+    <view wx:if="{{audioUrl}}" class="detail-audio">
+      <view class="detail-audio-head">
+        <text class="detail-audio-title">{{audioPlaying ? '▶' : '⏸'}} {{audioName}}</text>
+        <text class="detail-audio-time">{{audioCurrentText}} / {{audioDurationText}}</text>
+      </view>
+      <slider
+        class="detail-audio-slider"
+        min="0"
+        max="100"
+        value="{{audioPercent}}"
+        activeColor="{{theme === 'dark' ? '#5FA98F' : '#2F6F5E'}}"
+        backgroundColor="{{theme === 'dark' ? '#34363A' : '#CBDAD2'}}"
+        block-size="14"
+        bindchange="onSeekAudio"
+      />
+    </view>
+    <view class="detail-actions">
+      <view class="detail-btn" bindtap="onCopy">复制</view>
+      <view class="detail-btn" bindtap="onEdit">编辑</view>
+      <view class="detail-btn" bindtap="onTogglePin">{{pinned ? '取消置顶' : '置顶'}}</view>
+      <view class="detail-btn detail-btn-danger" bindtap="onDelete">删除</view>
+    </view>
+  </view>
+</view>

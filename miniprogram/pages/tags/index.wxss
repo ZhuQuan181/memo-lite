@@ -1,0 +1,81 @@
+.tagman {
+  padding: 32rpx 40rpx;
+}
+
+.tagman-top {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.tagman-back {
+  font-size: 28rpx;
+  color: var(--accent);
+}
+
+.tagman-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: var(--text);
+}
+
+.tagman-state {
+  padding: 120rpx 0;
+  text-align: center;
+  font-size: 26rpx;
+  color: var(--muted);
+}
+
+.tagman-error {
+  display: block;
+  color: var(--danger);
+}
+
+.tagman-action {
+  display: inline-block;
+  margin-top: 28rpx;
+  padding: 12rpx 36rpx;
+  font-size: 26rpx;
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-radius: 4rpx;
+}
+
+.tagman-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.tagman-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 20rpx 24rpx;
+  border: 2rpx solid var(--chip-border);
+  border-radius: 8rpx;
+}
+
+.tagman-name {
+  flex: 1;
+  font-size: 30rpx;
+  color: var(--text);
+}
+
+.tagman-count {
+  font-size: 24rpx;
+  color: var(--muted);
+}
+
+.tagman-rename {
+  font-size: 24rpx;
+  color: var(--accent);
+}
+
+.tagman-hint {
+  margin-top: 32rpx;
+  font-size: 22rpx;
+  color: var(--faint);
+  text-align: center;
+}

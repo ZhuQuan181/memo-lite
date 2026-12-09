@@ -1,0 +1,67 @@
+.gate {
+  padding: 120rpx 56rpx;
+}
+
+.gate-mark {
+  display: block;
+  font-size: 64rpx;
+  font-weight: 600;
+  letter-spacing: 4rpx;
+}
+
+.gate-sub {
+  display: block;
+  margin-top: 16rpx;
+  margin-bottom: 72rpx;
+  font-size: 26rpx;
+  color: var(--muted);
+}
+
+.field {
+  margin-bottom: 40rpx;
+}
+
+.field-label {
+  display: block;
+  font-size: 24rpx;
+  color: var(--muted);
+  padding-bottom: 12rpx;
+}
+
+.field-input {
+  height: 76rpx;
+  font-size: 30rpx;
+  border-bottom: 2rpx solid var(--spine);
+}
+
+.gate-error {
+  font-size: 26rpx;
+  color: var(--danger);
+  padding-bottom: 20rpx;
+}
+
+.gate-primary {
+  margin-top: 8rpx;
+  height: 92rpx;
+  line-height: 92rpx;
+  text-align: center;
+  font-size: 30rpx;
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-radius: 6rpx;
+}
+
+.gate-primary.off {
+  opacity: 0.5;
+}
+
+.gate-links {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 32rpx;
+}
+
+.gate-link {
+  font-size: 26rpx;
+  color: var(--accent);
+}

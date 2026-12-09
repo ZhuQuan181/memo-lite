@@ -1,0 +1,9 @@
+{
+  "name": "memo-lite-miniprogram-tests",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Runs the WeChat miniprogram pages against a simulated wx runtime",
+  "scripts": {
+    "test": "node --test"
+  }
+}

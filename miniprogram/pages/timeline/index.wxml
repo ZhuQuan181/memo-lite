@@ -1,0 +1,145 @@
+<view class="shell" data-theme="{{theme}}">
+  <view class="topbar">
+    <view class="brand">
+      <text class="brand-mark">备忘</text>
+      <text class="brand-sub">memo-lite</text>
+    </view>
+    <view class="topbar-actions">
+      <text wx:if="{{username}}" class="brand-user">{{username}}</text>
+      <view class="ghost-btn" bindtap="onToggleTheme">{{theme === 'dark' ? '☀ 浅色' : '☾ 深色'}}</view>
+      <view class="ghost-btn" bindtap="onOpenTagManager">标签</view>
+      <view class="ghost-btn" bindtap="onBackupMenu">备份</view>
+      <view class="ghost-btn" bindtap="onCleanupMedia">清理</view>
+      <view class="ghost-btn" bindtap="onExport">导出</view>
+      <view class="ghost-btn" bindtap="onImport">导入</view>
+      <view class="ghost-btn" bindtap="onLogout">退出</view>
+    </view>
+  </view>
+
+  <view class="searchbar">
+    <input
+      class="search-input"
+      placeholder="搜索备忘或 #标签"
+      value="{{query}}"
+      bindinput="onSearchInput"
+      confirm-type="search"
+    />
+    <view wx:if="{{query}}" class="search-clear" bindtap="onClearSearch">清除</view>
+  </view>
+
+  <scroll-view wx:if="{{tags.length}}" class="tagrail" scroll-x enable-flex>
+    <view
+      class="tagchip {{activeTag === '' ? 'on' : ''}}"
+      data-tag=""
+      bindtap="onTapTag"
+    >全部</view>
+    <view
+      wx:for="{{tags}}"
+      wx:key="name"
+      class="tagchip {{activeTag === item.name ? 'on' : ''}}"
+      data-tag="{{item.name}}"
+      bindtap="onTapTag"
+      bindlongpress="onTagLongPress"
+    >{{item.name}} {{item.count}}</view>
+  </scroll-view>
+
+  <view wx:if="{{actionError}}" class="notice">
+    <text class="notice-text">{{actionError}}</text>
+    <text class="notice-dismiss" bindtap="onDismissNotice">知道了</text>
+  </view>
+
+  <view wx:if="{{loading}}" class="state">正在读取</view>
+
+  <view wx:elif="{{error}}" class="state">
+    <text class="state-title">读取失败</text>
+    <text class="state-body">{{error}}</text>
+    <view class="state-action" bindtap="load">重试</view>
+  </view>
+
+  <view wx:elif="{{empty && !filtered}}" class="state">
+    <text class="state-title">还没有备忘</text>
+    <text class="state-body">按下右下角写下第一条</text>
+  </view>
+
+  <view wx:elif="{{empty}}" class="state">
+    <text class="state-title">没找到匹配的备忘</text>
+    <text class="state-body">换个词试试,或清除筛选</text>
+    <view class="state-action" bindtap="onClearSearch">清除筛选</view>
+  </view>
+
+  <view wx:else class="timeline">
+    <view wx:for="{{groups}}" wx:key="key" wx:for-item="group" class="day">
+      <view class="day-head">
+        <text class="day-label">{{group.label}}</text>
+        <text class="day-count">{{group.memos.length}} 条</text>
+      </view>
+      <view class="spine">
+        <view wx:for="{{group.memos}}" wx:key="id" class="entry">
+          <view class="entry-dot"></view>
+          <view
+            class="entry-card"
+            data-id="{{item.id}}"
+            data-content="{{item.content}}"
+            data-pinned="{{item.pinned ? 1 : 0}}"
+            bindtap="onOpenDetail"
+            bindlongpress="onLongPressMemo"
+          >
+            <text wx:if="{{item.pinned}}" class="entry-pin">📌</text>
+            <text class="entry-text" user-select>{{item.display.text}}</text>
+            <text
+              wx:if="{{item.collapsible}}"
+              class="entry-expand"
+              data-id="{{item.id}}"
+              catchtap="onToggleExpand"
+            >{{item.expanded ? '收起' : '展开'}}</text>
+            <view class="entry-meta">
+              <text class="entry-clock">{{item.clock}}</text>
+              <text wx:if="{{item.edited}}" class="entry-edited">已编辑</text>
+              <view class="entry-tags">
+                <!-- Tapping a tag filters the timeline by it, the same gesture
+                     the tag rail above answers — so a tag seen on a note is one
+                     tap away from every other note that wears it. -->
+                <text
+                  wx:for="{{item.tags}}"
+                  wx:key="*this"
+                  class="entry-tag"
+                  data-tag="{{item}}"
+                  catchtap="onTapTag"
+                >#{{item}}</text>
+              </view>
+              <text
+                class="entry-pin-toggle"
+                data-id="{{item.id}}"
+                data-pinned="{{item.pinned ? 1 : 0}}"
+                bindtap="onTogglePin"
+              >{{item.pinned ? '取消置顶' : '置顶'}}</text>
+              <text
+                class="entry-edit"
+                data-id="{{item.id}}"
+                bindtap="onEditMemo"
+              >编辑</text>
+              <text
+                class="entry-copy"
+                data-content="{{item.content}}"
+                catchtap="onCopyMemo"
+              >复制</text>
+              <text
+                class="entry-del"
+                data-id="{{item.id}}"
+                bindtap="onDeleteMemo"
+              >删除</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{pageError}}" class="pager pager-error">
+      <text class="pager-text">{{pageError}}</text>
+      <text class="pager-retry" bindtap="onRetryPage">重试</text>
+    </view>
+    <view wx:elif="{{loadingMore}}" class="pager">正在载入更多</view>
+    <view wx:elif="{{!hasMore && !empty}}" class="pager">已经到底了</view>
+  </view>
+
+  <view class="fab" bindtap="onTapCompose">＋</view>
+</view>

@@ -1,0 +1,89 @@
+<view class="desk" data-theme="{{theme}}">
+  <view wx:if="{{loading}}" class="desk-loading">正在读取</view>
+
+  <view wx:elif="{{error && !content}}">
+    <text class="desk-error">{{error}}</text>
+    <view class="desk-actions">
+      <!-- The memo exists on the server; a fault reading it is worth another
+           attempt rather than a trip back to the list. -->
+      <view wx:if="{{memoId}}" class="desk-back primary" bindtap="onRetryLoad">重试</view>
+      <view class="desk-back" bindtap="onTapBack">返回</view>
+    </view>
+  </view>
+
+  <view wx:else>
+  <textarea
+    class="desk-input"
+    placeholder="{{memoId ? '修改这条备忘' : '此刻在想什么'}}"
+    value="{{content}}"
+    bindinput="onContentInput"
+    focus
+    auto-height
+    maxlength="-1"
+    cursor="{{caret}}"
+  />
+
+  <!-- One tap files the note under a tag it already uses: it goes into the tag
+       field as a manual tag, so it never mangles the body text. -->
+  <view wx:if="{{quickTags.length}}" class="desk-quick">
+    <text class="desk-quick-label">快速标签</text>
+    <view class="desk-quick-list">
+      <text
+        wx:for="{{quickTags}}"
+        wx:key="*this"
+        class="desk-quick-tag"
+        data-tag="{{item}}"
+        bindtap="onTapQuickTagManual"
+      >#{{item}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{tags.length}}" class="desk-tags">
+    <text wx:for="{{tags}}" wx:key="*this" class="desk-tag">#{{item}}</text>
+  </view>
+
+  <!-- The tag field: type a label by hand and it is filed under, on top of the
+       #tags the body carries. The field is the source of truth for manualTags;
+       the chips below are a live read of what will be saved. -->
+  <view class="desk-tagfield">
+    <input
+      class="desk-taginput"
+      placeholder="加标签（空格或 # 分隔）"
+      value="{{tagInput}}"
+      bindinput="onTagInput"
+      confirm-type="done"
+    />
+    <view wx:if="{{manualTags.length}}" class="desk-manual-tags">
+      <text wx:for="{{manualTags}}" wx:key="*this" class="desk-tag desk-tag-manual">#{{item}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{error}}" class="desk-error">{{error}}</view>
+
+  <!-- Only an existing memo has earlier versions to look back at. -->
+  <view wx:if="{{memoId}}" class="desk-history-toggle" bindtap="onToggleHistory">{{history ? '收起历史' : '查看历史'}}</view>
+
+  <view wx:if="{{history}}" class="desk-history">
+    <view wx:if="{{historyBusy}}" class="desk-history-empty">正在读取历史…</view>
+    <view wx:elif="{{!revisions.length}}" class="desk-history-empty">这条备忘还没有历史版本。</view>
+    <view wx:else>
+      <view wx:for="{{revisions}}" wx:key="id" class="desk-revision" data-id="{{item.id}}" bindtap="onTapRestore">
+        <view class="desk-revision-time">{{item.savedAtText}}</view>
+        <view class="desk-revision-body">{{item.content}}</view>
+        <view wx:if="{{item.tags.length}}" class="desk-revision-tags">
+          <text wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this" class="desk-revision-tag">#{{tag}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="desk-foot">
+    <view class="desk-foot-left">
+      <text class="desk-count {{over ? 'over' : ''}}">{{count}} / {{limit}} 字</text>
+      <text class="desk-image-btn" bindtap="onTapImage">插入图片</text>
+      <text class="desk-image-btn" bindtap="onTapAttachment">插入附件</text>
+    </view>
+    <view class="desk-save {{busy ? 'off' : ''}}" bindtap="onTapSave">保存</view>
+  </view>
+  </view>
+</view>

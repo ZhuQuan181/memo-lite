@@ -1,0 +1,4 @@
+node_modules/
+snap/*.snap
+snap/*.snap.part
+snap/extracted/
