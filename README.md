@@ -113,7 +113,7 @@ memo-lite/
 需要 Python 3.12+ 和 [uv](https://docs.astral.sh/uv/)。
 
 ```bash
-uv sync --dev
+uv sync --extra dev
 uv run python -m memo_lite.main
 ```
 

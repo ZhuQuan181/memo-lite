@@ -15,13 +15,17 @@ jobs:
         with:
           python-version: "3.13"
       - name: Install dependencies
-        run: uv sync --dev
+        run: uv sync --extra dev
       - name: Run pytest
         run: uv run pytest -q
 
   frontend:
     name: Mini program and web tests
     runs-on: ubuntu-latest
+    env:
+      # One guard test asserts the host is not UTC; the zone-specific tests
+      # spawn their own subprocesses with an explicit TZ.
+      TZ: Asia/Shanghai
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
