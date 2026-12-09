@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  backend:
+    name: Backend tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.13"
+      - name: Install dependencies
+        run: uv sync --dev
+      - name: Run pytest
+        run: uv run pytest -q
+
+  frontend:
+    name: Mini program and web tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run node:test suites
+        working-directory: miniprogram-tests
+        run: node --test --test-reporter=tap *.test.js
+      - name: Install WeChat validation toolchain
+        working-directory: tools
+        run: npm ci --no-audit --no-fund
+      - name: Validate mini program artifacts
+        working-directory: tools
+        run: node validate.js
